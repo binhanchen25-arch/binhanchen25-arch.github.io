@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈彬晗的个人主页。这里有 C++ 网络服务、AI Agent 与后端项目，以及关于 AI 模型许可证的研究。">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>陈彬晗 · Binhan Chen</title>
+  <link rel="canonical" href="https://binhanchen25-arch.github.io/">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f6f7f2;
+  --surface: #fcfdf9;
+  --ink: #15251d;
+  --muted: #495d50;
+  --line: #d6ded3;
+  --green: #205237;
+  --deep: #173e29;
+  --lime: #dcfa92;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .23em; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #36734e; outline-offset: 5px; }
+.wrap { width: min(calc(100% - 5rem), 73rem); margin-inline: auto; }
+.section { scroll-margin-top: 2rem; }
+.skip {
+  position: fixed;
+  z-index: 5;
+  inset: .8rem auto auto .8rem;
+  padding: .6rem .9rem;
+  background: var(--surface);
+  transform: translateY(-180%);
+}
+.skip:focus { transform: none; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  flex: 0 0 auto;
+  text-decoration: none;
+  font: 650 .92rem/1 var(--mono);
+  letter-spacing: -.035em;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .55rem;
+  color: var(--lime);
+  background: var(--deep);
+  font: 700 .83rem/1 var(--mono);
+}
+.site-nav { display: flex; align-items: center; gap: clamp(.9rem, 2.6vw, 2rem); }
+.site-nav a { font-size: .94rem; font-weight: 620; text-decoration: none; }
+.site-nav a:hover { color: var(--green); text-decoration: underline; }
+.site-nav .nav-github {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .46rem .89rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.site-nav .nav-github:hover { background: var(--surface); text-decoration: none; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding-block: clamp(3.8rem, 7vw, 6.4rem);
+}
+.roman {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: .75rem;
+  color: var(--green);
+  font: 650 .9rem/1.4 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.roman::before { content: ""; width: 1.55rem; height: 2px; background: var(--green); }
+.hero h1 {
+  font-size: clamp(4.4rem, 8.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.09em;
+}
+.hero-line { margin-top: 1.1rem; font-size: clamp(1.22rem, 2.3vw, 1.82rem); font-weight: 730; line-height: 1.4; }
+.intro { max-width: 27rem; margin-top: .85rem; color: var(--muted); font-size: 1.04rem; line-height: 1.85; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: .6rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  font-size: .93rem;
+  font-weight: 680;
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.button:hover { background: var(--surface); border-color: #8caa96; }
+.button-primary { background: var(--green); color: #fff; border-color: var(--green); }
+.button-primary:hover { background: var(--deep); border-color: var(--deep); }
+
+.flow-panel {
+  --grid: rgb(220 250 146 / .075);
+  --row-gap: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid #284a36;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 99% 3%, #2b4c33 0%, transparent 63%), #13291f;
+  color: #f2f9ee;
+  box-shadow: 0 12px 40px rgb(26 64 40 / .12);
+}
+.flow-head, .flow-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .55rem 1rem; }
+.flow-head strong { font-size: 1.15rem; letter-spacing: .025em; }
+.flow-context { color: var(--lime); font: 550 .79rem/1.4 var(--mono); }
+.flow-plot {
+  padding: 1rem .8rem;
+  border: 1px solid #395543;
+  border-radius: .8rem;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+.flow-layout { position: relative; }
+.flow-nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 43% 43%;
+  grid-template-rows: 1fr 1fr;
+  justify-content: space-between;
+  gap: var(--row-gap) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-nodes li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: .65rem clamp(.52rem, 1.6vw, .85rem);
+  border: 1px solid #59735b;
+  border-radius: .55rem;
+  background: #1c392c;
+}
+.flow-nodes li:nth-child(3) { grid-area: 2 / 2; }
+.flow-nodes li:nth-child(4) { grid-area: 2 / 1; background: #294734; border-color: #819f63; }
+.node-name { display: block; color: var(--lime); font: 650 clamp(.84rem, 1.6vw, 1rem)/1.3 var(--mono); }
+.node-detail { display: block; margin-top: .28rem; color: #d7e4d5; font-size: .82rem; line-height: 1.45; }
+.wire { position: absolute; z-index: 1; color: #b4d782; pointer-events: none; }
+.wire::before, .wire::after { position: absolute; display: block; content: ""; }
+.wire::before { inset: 0; background: currentColor; opacity: .75; }
+.wire::after { width: 5px; height: 5px; border-right: 1px solid; border-top: 1px solid; }
+.wire-top, .wire-bottom { left: 43%; width: 14%; height: 1px; }
+.wire-top { top: calc((100% - var(--row-gap)) / 4); }
+.wire-top::after { right: 1px; top: -2px; transform: rotate(45deg); }
+.wire-bottom { bottom: calc((100% - var(--row-gap)) / 4); }
+.wire-bottom::after { left: 1px; top: -2px; transform: rotate(-135deg); }
+.wire-down { top: 50%; right: 21.5%; width: 1px; height: var(--row-gap); transform: translateY(-50%); }
+.wire-down::after { bottom: 1px; left: -2px; transform: rotate(135deg); }
+.packet { display: none; width: .32rem; height: .32rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 .55rem var(--lime); }
+.flow-panel[data-motion="playing"] .packet { position: absolute; display: block; animation: 4.8s linear infinite; }
+.flow-panel[data-motion="playing"] .wire-top .packet { animation-name: packet-top; top: -2px; }
+.flow-panel[data-motion="playing"] .wire-down .packet { animation-name: packet-down; left: -2px; }
+.flow-panel[data-motion="playing"] .wire-bottom .packet { animation-name: packet-bottom; top: -2px; }
+@keyframes packet-top {
+  0% { left: 0; opacity: 0; }
+  4% { opacity: 1; }
+  27% { left: calc(100% - .32rem); opacity: 1; }
+  29%, 100% { left: calc(100% - .32rem); opacity: 0; }
+}
+@keyframes packet-down {
+  0%, 33% { top: 0; opacity: 0; }
+  37% { opacity: 1; }
+  60% { top: calc(100% - .32rem); opacity: 1; }
+  62%, 100% { top: calc(100% - .32rem); opacity: 0; }
+}
+@keyframes packet-bottom {
+  0%, 66% { right: 0; opacity: 0; }
+  70% { opacity: 1; }
+  93% { right: calc(100% - .32rem); opacity: 1; }
+  95%, 100% { right: calc(100% - .32rem); opacity: 0; }
+}
+.flow-foot a { color: #e4efdb; font-size: .86rem; }
+.flow-foot a:hover { color: var(--lime); }
+.flow-foot button {
+  min-height: 2rem;
+  padding: .2rem .65rem;
+  border: 1px solid #647e60;
+  border-radius: .32rem;
+  background: transparent;
+  color: #e4efdb;
+  font-size: .8rem;
+}
+.flow-foot button:hover { background: #2b4836; }
+.flow-foot :focus-visible { outline-color: var(--lime); }
+
+.projects { padding-block: 2.6rem clamp(4rem, 7vw, 6.2rem); border-top: 1px solid var(--line); }
+.section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .8rem 1.5rem; margin-bottom: 1.35rem; }
+h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); font-weight: 780; line-height: 1.18; letter-spacing: -.075em; }
+.text-link { color: var(--green); font-size: .92rem; font-weight: 700; }
+.text-link:hover { color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filters button {
+  min-height: 2.45rem;
+  padding: .36rem .88rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 650;
+}
+.filters button:hover { color: var(--deep); border-color: #829e89; }
+.filters button[aria-pressed="true"] { background: #e0edd9; color: #204331; border-color: #b9cfb7; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.project {
+  --category: #3d7554;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.05rem, 2.35vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: .86rem;
+  background: var(--surface);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.project:hover, .project:focus-within { border-color: #87a68f; box-shadow: 0 8px 22px rgb(26 64 40 / .06); }
+.project[data-category="agent"] { --category: #85579b; }
+.project[data-category="tool"] { --category: #9a632b; }
+.category { display: flex; align-items: center; gap: .48rem; color: var(--muted); font-size: .82rem; font-weight: 650; }
+.category::before { content: ""; width: .55rem; height: .55rem; border-radius: .14rem; background: var(--category); }
+.project h3 { margin-top: .72rem; font: 730 clamp(1.16rem, 2vw, 1.58rem)/1.25 var(--mono); letter-spacing: -.055em; overflow-wrap: anywhere; }
+.project h3 a { text-decoration: none; }
+.project h3 a:hover { color: var(--green); text-decoration: underline; }
+.project p:not(.category) { margin-top: .65rem; margin-bottom: 1.2rem; color: var(--muted); }
+.tags { display: flex; align-items: start; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+.tags li { padding: .15rem .5rem; border-radius: .28rem; background: #edf2e9; color: #354c3e; font: 580 .76rem/1.45 var(--mono); }
+.research {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .86fr);
+  gap: clamp(2rem, 7vw, 5rem);
+  padding: clamp(1.6rem, 4.6vw, 3.5rem);
+  border: 1px solid #cfdcce;
+  border-radius: 1.05rem;
+  background: #eaf1e7;
+}
+.research h3 { margin-top: 1.2rem; font-size: 1.28rem; line-height: 1.5; }
+.research p { max-width: 37rem; margin-top: .55rem; color: var(--muted); }
+.education { align-self: center; }
+.education > div { display: grid; grid-template-columns: 3rem 1fr; gap: .7rem; padding-block: .85rem; border-bottom: 1px solid #cbd9ca; }
+.education > div:first-child { border-top: 1px solid #cbd9ca; }
+.education dt { color: var(--green); font-size: .9rem; font-weight: 680; }
+.education dd { font-weight: 680; }
+.education small { display: block; margin-top: .2rem; color: var(--muted); font-size: .86rem; font-weight: 500; }
+.contact { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem 3rem; padding-block: 3.5rem; }
+.contact h2 { font-size: clamp(2.1rem, 3.5vw, 2.75rem); }
+.contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.3rem; margin: .15rem 0 0; padding: 0; list-style: none; }
+.contact-list a { color: var(--green); font: 620 .88rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.contact-list a:hover { color: var(--ink); }
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem 1.7rem;
+  color: var(--muted);
+  font-size: .87rem;
+}
+@media (max-width: 54rem) {
+  .wrap { width: min(calc(100% - 3rem), 73rem); }
+  .hero { column-gap: 1.75rem; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 43rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-header { min-height: 4.15rem; gap: .6rem; }
+  .site-nav { gap: .8rem; }
+  .site-nav a { font-size: .85rem; }
+  .site-nav .nav-github { padding: .35rem .58rem; font-size: .76rem; }
+  .wordmark { font-size: .83rem; }
+  .mark { width: 1.72rem; height: 1.72rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3rem; }
+  .hero h1 { font-size: clamp(3.9rem, 14vw, 6rem); }
+  .flow-panel { gap: .95rem; }
+  .projects { padding-top: 2rem; }
+  .research { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .contact { flex-direction: column; gap: .85rem; padding-block: 2.5rem; }
+}
+@media (max-width: 30rem) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .wordmark span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+  .flow-panel[data-motion="playing"] .packet { display: none; animation: none; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="陈彬晗，回到顶部">
+      <span class="mark" aria-hidden="true">BC</span><span lang="en">Binhan Chen</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#projects">项目</a>
+      <a href="#research">研究</a>
+      <a href="#contact">联系</a>
+      <a class="nav-github" href="https://github.com/binhanchen25-arch">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="roman" lang="en">Binhan Chen</p>
+        <h1 id="name">陈彬晗</h1>
+        <p class="hero-line">C++ 网络编程与开源软件研究</p>
+        <p class="intro">我关注 Linux 网络服务与并发调度，也研究 AI 模型许可证在开源社区中的使用与合规。</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">查看项目</a>
+          <a class="button" href="#contact">联系我</a>
+        </div>
+      </div>
+
+      <figure class="flow-panel" aria-labelledby="flow-title">
+        <figcaption class="flow-head">
+          <strong id="flow-title">一次 HTTP 请求的路径</strong>
+          <span class="flow-context">SYLAR / LINUX</span>
+        </figcaption>
+        <div class="flow-plot">
+          <div class="flow-layout">
+            <span class="wire wire-top" aria-hidden="true"><span class="packet"></span></span>
+            <span class="wire wire-down" aria-hidden="true"><span class="packet"></span></span>
+            <span class="wire wire-bottom" aria-hidden="true"><span class="packet"></span></span>
+            <ol class="flow-nodes" role="list">
+              <li><span class="node-name">Client</span><span class="node-detail">发送 HTTP 请求</span></li>
+              <li><span class="node-name">epoll</span><span class="node-detail">通知套接字可读</span></li>
+              <li><span class="node-name">IOManager</span><span class="node-detail">恢复协程读取</span></li>
+              <li><span class="node-name">Servlet</span><span class="node-detail">执行路由处理逻辑</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="flow-foot">
+          <a href="https://github.com/binhanchen25-arch/web-server-cpp-2026">查看框架源码</a>
+          <button id="motion-toggle" type="button" hidden>暂停动画</button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="projects" class="section projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">项目</h2>
+        <a class="text-link" href="https://github.com/binhanchen25-arch?tab=repositories">在 GitHub 查看全部仓库</a>
+      </div>
+      <div id="project-filters" class="filters" role="group" aria-label="按方向筛选项目" hidden>
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">全部</button>
+        <button type="button" data-filter="cpp" aria-pressed="false" aria-controls="project-list">C++ 网络</button>
+        <button type="button" data-filter="agent" aria-pressed="false" aria-controls="project-list">AI Agent</button>
+        <button type="button" data-filter="tool" aria-pressed="false" aria-controls="project-list">后端与工具</button>
+      </div>
+      <p id="filter-status" class="sr-only" role="status"></p>
+      <div id="project-list" class="project-grid">
+        <article class="project" data-category="cpp">
+          <p class="category">C++ 网络</p>
+          <h3><a href="https://github.com/binhanchen25-arch/WebServe">WebServe</a></h3>
+          <p>参考 markparticle/WebServer 实现的 Linux HTTP 服务器，包含 epoll 事件循环、线程池和 HTTP 请求解析。</p>
+          <ul class="tags" role="list"><li>C++14</li><li>epoll</li><li>HTTP</li></ul>
+        </article>
+        <article class="project" data-category="cpp">
+          <p class="category">C++ 网络</p>
+          <h3><a href="https://github.com/binhanchen25-arch/web-server-cpp-2026">web-server-cpp-2026</a></h3>
+          <p>基于 Sylar 的 Linux 网络服务框架，涵盖协程调度、异步 I/O 和 HTTP/1.1、WebSocket 的客户端与服务端。</p>
+          <ul class="tags" role="list"><li>C++</li><li>Sylar</li><li>WebSocket</li></ul>
+        </article>
+        <article class="project" data-category="agent">
+          <p class="category">AI Agent</p>
+          <h3><a href="https://github.com/binhanchen25-arch/agent_plus">agent_plus</a></h3>
+          <p>在 HelloAgents 基础上增加技能加载与注册，以及可在 Agent 执行前后插入逻辑的中间件。</p>
+          <ul class="tags" role="list"><li>Python</li><li>Skills</li><li>Middleware</li></ul>
+        </article>
+        <article class="project" data-category="agent">
+          <p class="category">AI Agent</p>
+          <h3><a href="https://github.com/binhanchen25-arch/agent-cli">agent-cli</a></h3>
+          <p>在终端中提供流式对话与 ReAct 智能体模式，支持扩展工具与钩子。</p>
+          <ul class="tags" role="list"><li>Python</li><li>CLI</li><li>ReAct</li></ul>
+        </article>
+        <article class="project" data-category="tool">
+          <p class="category">开发工具</p>
+          <h3><a href="https://github.com/binhanchen25-arch/vscode-copilot-kimi-plugin">Kimi for Copilot Chat</a></h3>
+          <p>把 Kimi 接入 VS Code 的 Copilot Chat，让它可以从聊天界面的模型选择器直接使用。</p>
+          <ul class="tags" role="list"><li>TypeScript</li><li>VS Code</li><li>Kimi</li></ul>
+        </article>
+        <article class="project" data-category="tool">
+          <p class="category">Java 后端</p>
+          <h3><a href="https://github.com/binhanchen25-arch/bilivideo">bilivideo</a></h3>
+          <p>基于 Spring Boot 的视频应用后端，实现文件上传、用户认证和通过 WebSocket 实时推送弹幕。</p>
+          <ul class="tags" role="list"><li>Java</li><li>Spring Boot</li><li>Redis</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="section research" aria-labelledby="research-title">
+      <div>
+        <h2 id="research-title">研究</h2>
+        <h3>AI 模型许可证与合规</h3>
+        <p>我研究开源 AI 模型社区如何采用 AI 专用许可证、这些许可证的条款如何约束模型和输出的使用，以及开发者如何理解并选择许可证。</p>
+      </div>
+      <dl class="education" aria-label="教育与导师">
+        <div><dt>本科</dt><dd>天津大学软件工程学院</dd></div>
+        <div>
+          <dt>推免</dt>
+          <dd>北京理工大学计算机学院
+            <small>导师 <a class="text-link" href="https://yuxiazhang-bit.github.io/index.html">张宇霞教授</a></small>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">联系我</h2>
+      <ul class="contact-list" role="list">
+        <li><a href="mailto:binhanchen25@gmail.com">binhanchen25@gmail.com</a></li>
+        <li><a href="mailto:binhanchen04@163.com">binhanchen04@163.com</a></li>
+        <li><a href="https://github.com/binhanchen25-arch">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>陈彬晗 · Binhan Chen</span>
+    <a href="#top">回到顶部</a>
+  </footer>
+
+  <script>
+    const filters = document.querySelector("#project-filters");
+    const filterButtons = [...filters.querySelectorAll("button")];
+    const projects = [...document.querySelectorAll("#project-list .project")];
+    const filterStatus = document.querySelector("#filter-status");
+
+    for (const button of filterButtons) {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        for (const option of filterButtons) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+        for (const project of projects) {
+          project.hidden = selected !== "all" && project.dataset.category !== selected;
+        }
+        const visibleCount = projects.filter((project) => !project.hidden).length;
+        filterStatus.textContent = button.textContent + "，显示 " + visibleCount + " 个项目";
+      });
+    }
+    filters.hidden = false;
+
+    const flowPanel = document.querySelector(".flow-panel");
+    const motionButton = document.querySelector("#motion-toggle");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let motionPaused = false;
+
+    function updateMotion() {
+      const playing = !reducedMotion.matches && !motionPaused;
+      flowPanel.dataset.motion = playing ? "playing" : "paused";
+      motionButton.hidden = reducedMotion.matches;
+      motionButton.textContent = playing ? "暂停动画" : "播放动画";
+    }
+
+    motionButton.addEventListener("click", () => {
+      motionPaused = !motionPaused;
+      updateMotion();
+    });
+    reducedMotion.addEventListener("change", updateMotion);
+    updateMotion();
+  </script>
+</body>
+</html>
